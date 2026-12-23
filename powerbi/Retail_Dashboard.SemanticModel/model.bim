@@ -1,0 +1,220 @@
+{
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_date",
+            "dataType": "dateTime",
+            "sourceColumn": "order_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product",
+            "dataType": "string",
+            "sourceColumn": "product",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quantity",
+            "dataType": "int64",
+            "sourceColumn": "quantity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit_price",
+            "dataType": "int64",
+            "sourceColumn": "unit_price",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "discount",
+            "dataType": "double",
+            "sourceColumn": "discount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit_cost",
+            "dataType": "double",
+            "sourceColumn": "unit_cost",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sales",
+            "dataType": "double",
+            "sourceColumn": "sales",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cost",
+            "dataType": "double",
+            "sourceColumn": "cost",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "profit",
+            "dataType": "double",
+            "sourceColumn": "profit",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\clean_sales.csv\"), [Delimiter=\",\", Encoding=65001]),",
+                "    Headers = Table.PromoteHeaders(Source),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"order_id\", type text}, {\"order_date\", type date}, {\"customer_id\", type text}, {\"region\", type text}, {\"city\", type text}, {\"category\", type text}, {\"product\", type text}, {\"quantity\", Int64.Type}, {\"unit_price\", Int64.Type}, {\"discount\", type number}, {\"unit_cost\", type number}, {\"sales\", type number}, {\"cost\", type number}, {\"profit\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Sales",
+            "expression": "SUM(Sales[sales])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total Profit",
+            "expression": "SUM(Sales[profit])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Profit Margin %",
+            "expression": "DIVIDE([Total Profit],[Total Sales])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Total Orders",
+            "expression": "DISTINCTCOUNT(Sales[order_id])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg Order Value",
+            "expression": "DIVIDE([Total Sales],[Total Orders])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Loss Order Rate %",
+            "expression": "DIVIDE(COUNTROWS(FILTER(Sales,Sales[profit]<0))+0,[Total Orders])",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "Calendar",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "isKey": true,
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "Year",
+            "dataType": "string",
+            "sourceColumn": "Year"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "sortByColumn": "MonthNo"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "sourceColumn": "MonthNo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "sourceColumn": "YearMonth"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Calendar",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Dates = List.Dates(#date(2024,1,1), 731, #duration(1,0,0,0)),",
+                "    T = Table.FromList(Dates, Splitter.SplitByNothing(), {\"Date\"}),",
+                "    A = Table.TransformColumnTypes(T, {{\"Date\", type date}}),",
+                "    B = Table.AddColumn(A, \"Year\", each Text.From(Date.Year([Date])), type text),",
+                "    C = Table.AddColumn(B, \"Month\", each Date.ToText([Date], \"MMM\", \"en-US\"), type text),",
+                "    D = Table.AddColumn(C, \"MonthNo\", each Date.Month([Date]), Int64.Type),",
+                "    E = Table.AddColumn(D, \"YearMonth\", each Date.ToText([Date], \"yyyy-MM\", \"en-US\"), type text)",
+                "in",
+                "    E"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "35572079-2a3c-4367-a977-d8f728359ea2",
+        "fromTable": "Sales",
+        "fromColumn": "order_date",
+        "toTable": "Calendar",
+        "toColumn": "Date"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"C:\\retail-sales-analysis\\data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}

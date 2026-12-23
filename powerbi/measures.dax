@@ -1,0 +1,27 @@
+-- Create these one at a time (Modeling > New table / New measure).
+
+-- Calculated table
+Calendar =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2025, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Month", FORMAT ( [Date], "MMM" ),
+    "MonthNo", MONTH ( [Date] )
+)
+
+-- Measures
+Total Sales = SUM ( Sales[sales] )
+
+Total Profit = SUM ( Sales[profit] )
+
+Profit Margin % = DIVIDE ( [Total Profit], [Total Sales] )
+
+Total Orders = DISTINCTCOUNT ( Sales[order_id] )
+
+Avg Order Value = DIVIDE ( [Total Sales], [Total Orders] )
+
+Sales LY = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Calendar'[Date] ) )
+
+YoY Growth % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )
+
+Sales YTD = TOTALYTD ( [Total Sales], 'Calendar'[Date] )

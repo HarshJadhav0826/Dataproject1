@@ -1,0 +1,126 @@
+{
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {}, \"activeSectionIndex\": 0}",
+  "layoutOptimization": 0,
+  "sections": [
+    {
+      "name": "ReportSection0",
+      "displayName": "Executive Dashboard",
+      "ordinal": 0,
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "z": 0,
+          "width": 700,
+          "height": 55,
+          "config": "{\"name\": \"c1e18aea460e410e85fc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 8, \"z\": 0, \"width\": 700, \"height\": 55}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Retail Executive Dashboard\", \"textStyle\": {\"fontSize\": \"24pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 730,
+          "y": 8,
+          "z": 1,
+          "width": 170,
+          "height": 60,
+          "config": "{\"name\": \"22ddf542c75a4188a250\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 730, \"y\": 8, \"z\": 1, \"width\": 170, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Calendar.Year\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Calendar\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Year\"}, \"Name\": \"Calendar.Year\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Year'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 910,
+          "y": 8,
+          "z": 2,
+          "width": 170,
+          "height": 60,
+          "config": "{\"name\": \"916e87b5983b4857ad11\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 910, \"y\": 8, \"z\": 2, \"width\": 170, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Sales.region\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Sales\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"region\"}, \"Name\": \"Sales.region\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Region'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1090,
+          "y": 8,
+          "z": 3,
+          "width": 170,
+          "height": 60,
+          "config": "{\"name\": \"76cf9d694fec4292995a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1090, \"y\": 8, \"z\": 3, \"width\": 170, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Sales.category\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Sales\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"category\"}, \"Name\": \"Sales.category\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Category'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 75,
+          "z": 4,
+          "width": 218,
+          "height": 120,
+          "config": "{\"name\": \"abe58d36bc844fa9a638\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 75, \"z\": 4, \"width\": 218, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Sales.Total Sales\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Sales\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"Sales.Total Sales\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total Sales'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 250,
+          "y": 75,
+          "z": 5,
+          "width": 218,
+          "height": 120,
+          "config": "{\"name\": \"0bf25a57f7ac4fb798da\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 250, \"y\": 75, \"z\": 5, \"width\": 218, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Sales.Total Profit\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Sales\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"Sales.Total Profit\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total Profit'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 480,
+          "y": 75,
+          "z": 6,
+          "width": 218,
+          "height": 120,
+          "config": "{\"name\": \"03e41c2bc78a4a2e9770\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 480, \"y\": 75, \"z\": 6, \"width\": 218, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Sales.Profit Margin %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Sales\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Profit Margin %\"}, \"Name\": \"Sales.Profit Margin %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Profit Margin %'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 710,
+          "y": 75,
+          "z": 7,
+          "width": 218,
+          "height": 120,
+          "config": "{\"name\": \"ae03ab36df714dd18090\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 710, \"y\": 75, \"z\": 7, \"width\": 218, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Sales.Loss Order Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Sales\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Loss Order Rate %\"}, \"Name\": \"Sales.Loss Order Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Loss Order Rate %'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 940,
+          "y": 75,
+          "z": 8,
+          "width": 320,
+          "height": 190,
+          "config": "{\"name\": \"667d81849ec940fa9695\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 940, \"y\": 75, \"z\": 8, \"width\": 320, \"height\": 190}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Sales.region\"}], \"Y\": [{\"queryRef\": \"Sales.Total Sales\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Sales\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"region\"}, \"Name\": \"Sales.region\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"Sales.Total Sales\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Sales by region'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 205,
+          "z": 9,
+          "width": 910,
+          "height": 240,
+          "config": "{\"name\": \"acbe9ed8a6bb43cf9e79\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 205, \"z\": 9, \"width\": 910, \"height\": 240}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Sales.discount\"}], \"Y\": [{\"queryRef\": \"Sales.Profit Margin %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Sales\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"discount\"}, \"Name\": \"Sales.discount\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Profit Margin %\"}, \"Name\": \"Sales.Profit Margin %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Profit margin by discount'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 455,
+          "z": 10,
+          "width": 910,
+          "height": 255,
+          "config": "{\"name\": \"eb7cdb1e69d348e3a455\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 455, \"z\": 10, \"width\": 910, \"height\": 255}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Calendar.YearMonth\"}], \"Y\": [{\"queryRef\": \"Sales.Total Sales\"}, {\"queryRef\": \"Sales.Total Profit\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Calendar\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Sales\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"YearMonth\"}, \"Name\": \"Calendar.YearMonth\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Total Sales\"}, \"Name\": \"Sales.Total Sales\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"Sales.Total Profit\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total sales and profit by month'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 940,
+          "y": 275,
+          "z": 11,
+          "width": 320,
+          "height": 435,
+          "config": "{\"name\": \"c22155977f8b4fe18477\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 940, \"y\": 275, \"z\": 11, \"width\": 320, \"height\": 435}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Sales.product\"}], \"Y\": [{\"queryRef\": \"Sales.Total Profit\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Sales\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"product\"}, \"Name\": \"Sales.product\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Total Profit\"}, \"Name\": \"Sales.Total Profit\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total profit by product'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ]
+}
